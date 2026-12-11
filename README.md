@@ -16,24 +16,24 @@
 
 ### Вимоги до середовища
 
-| Що | Версія | Перевірка |
-|---|---|---|
-| JDK | 17 (Temurin) | `java -version` |
-| Maven | 3.9.x | `mvn -v` (у виводі має бути Java version: 17) |
-| Chrome | актуальний (для UI-тестів) | — |
-| Інтернет | потрібен | Maven завантажує залежності; Selenium Manager під час першого UI-запуску завантажує chromedriver, що відповідає версії Chrome (вручну драйвер ставити не треба) |
+| Що       | Версія                     | Перевірка                                                                                                                                                       |
+| -------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| JDK      | 17 (Temurin)               | `java -version`                                                                                                                                                 |
+| Maven    | 3.9.x                      | `mvn -v` (у виводі має бути Java version: 17)                                                                                                                   |
+| Chrome   | актуальний (для UI-тестів) | —                                                                                                                                                               |
+| Інтернет | потрібен                   | Maven завантажує залежності; Selenium Manager під час першого UI-запуску завантажує chromedriver, що відповідає версії Chrome (вручну драйвер ставити не треба) |
 
 ### Збірка і запуск
 
 Усі команди — з кореня репозиторію (там, де `pom.xml`). **У PowerShell параметри `-D…` беріть у лапки** (інакше крапка в імені ламає розбір аргументів).
 
-| Мета | Команда |
-|---|---|
-| Усі юніт-тести (UI за замовчуванням виключено) | `mvn clean test` |
-| Один тест-клас | `mvn test "-Dtest=GradeCalculatorTest"` |
-| Лише UI-тести (Chrome + інтернет) | `mvn test "-Dgroups=ui" "-DexcludedGroups=none"` |
-| UI-тести з видимим вікном браузера | `mvn test "-Dgroups=ui" "-DexcludedGroups=none" "-Dui.headless=false"` |
-| Усі тести разом (юніт + UI) | `mvn test "-DexcludedGroups=none"` |
+| Мета                                           | Команда                                                                |
+| ---------------------------------------------- | ---------------------------------------------------------------------- |
+| Усі юніт-тести (UI за замовчуванням виключено) | `mvn clean test`                                                       |
+| Один тест-клас                                 | `mvn test "-Dtest=GradeCalculatorTest"`                                |
+| Лише UI-тести (Chrome + інтернет)              | `mvn test "-Dgroups=ui" "-DexcludedGroups=none"`                       |
+| UI-тести з видимим вікном браузера             | `mvn test "-Dgroups=ui" "-DexcludedGroups=none" "-Dui.headless=false"` |
+| Усі тести разом (юніт + UI)                    | `mvn test "-DexcludedGroups=none"`                                     |
 
 **Очікуваний результат `mvn clean test` на модулі v1:** `Tests run: 122, Failures: 22, Errors: 0, Skipped: 0` → `BUILD FAILURE`.
 Це не помилка збірки: 22 запуски червоні, бо в модулі v1 закладено 6 дефектів (див. нижче). Червоні тести навмисно не виправляють і не вимикають —
@@ -73,39 +73,38 @@ UI-набір має пройти повністю: `Tests run: 5, Failures: 0` 
 
 ### Хто що написав
 
-| Автор | Роль у спринті 4 | Тести |
-|---|---|---|
-| Матюшенко А.В. | Керівник тестування + Скрам-майстер/рецензент | `GradeCalculatorTest` (11) |
-| Керничний С.С. | Тест-аналітик | `QuizScorerTest` (12), `QuizQuestionTest` (3), матриця покриття, UI-сценарії |
-| Черноус А.Д. | Інженер з тестування (SDET) | `EnrollmentValidatorTest` (15), UI-тести (5), Selenium IDE, інфраструктура |
+| Автор          | Роль у спринті 4                              | Тести                                                                        |
+| -------------- | --------------------------------------------- | ---------------------------------------------------------------------------- |
+| Матюшенко А.В. | Керівник тестування + Скрам-майстер/рецензент | `GradeCalculatorTest` (11)                                                   |
+| Керничний С.С. | Тест-аналітик                                 | `QuizScorerTest` (12), `QuizQuestionTest` (3), матриця покриття, UI-сценарії |
+| Черноус А.Д.   | Інженер з тестування (SDET)                   | `EnrollmentValidatorTest` (15), UI-тести (5), Selenium IDE, інфраструктура   |
 
 Авторство підтверджується історією комітів (`git log --author=...`).
 
 ### Знайдені дефекти модуля v1 (звіти — GitHub Issues, мітка `module`)
 
-| ID | Issue | Вимога | Дефект | Тест |
-|---|:---:|---|---|---|
-| BUG-M01 | #22 | BL-20 | `ectsLetter(95.0)` повертає B замість A | `GradeCalculatorTest.ectsLetterAtBoundaries` |
-| BUG-M02 | #23 | BL-30 | штраф за запізнення — складний відсоток замість −10 %/день | `GradeCalculatorTest.latePenaltyByDays` |
-| BUG-M03 | #24 | BL-50 | від'ємний бал за питання з кількома правильними | `QuizScorerTest.multiScoreIsNeverNegative` |
-| BUG-M04 | #25 | BL-60 | підсумок спроби округлено до цілого, а не до 1 знака | `QuizScorerTest.attemptScoreIsRoundedToOneDecimal` |
-| BUG-M05 | #26 | BL-70(2) | не перевіряється кінець періоду зарахування | `EnrollmentValidatorTest.withinPeriodAtEndBoundary`, `cannotEnrollAfterPeriodEnd` |
-| BUG-M06 | #27 | BL-70(3) | `enrolled = capacity` вважається наявністю вільних місць | `EnrollmentValidatorTest.hasCapacityAtBoundary`, `cannotEnrollWhenCourseIsFull` |
+| ID      | Issue | Вимога   | Дефект                                                     | Тест                                                                              |
+| ------- | :---: | -------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| BUG-M01 |  #22  | BL-20    | `ectsLetter(95.0)` повертає B замість A                    | `GradeCalculatorTest.ectsLetterAtBoundaries`                                      |
+| BUG-M02 |  #23  | BL-30    | штраф за запізнення — складний відсоток замість −10 %/день | `GradeCalculatorTest.latePenaltyByDays`                                           |
+| BUG-M03 |  #24  | BL-50    | від'ємний бал за питання з кількома правильними            | `QuizScorerTest.multiScoreIsNeverNegative`                                        |
+| BUG-M04 |  #25  | BL-60    | підсумок спроби округлено до цілого, а не до 1 знака       | `QuizScorerTest.attemptScoreIsRoundedToOneDecimal`                                |
+| BUG-M05 |  #26  | BL-70(2) | не перевіряється кінець періоду зарахування                | `EnrollmentValidatorTest.withinPeriodAtEndBoundary`, `cannotEnrollAfterPeriodEnd` |
+| BUG-M06 |  #27  | BL-70(3) | `enrolled = capacity` вважається наявністю вільних місць   | `EnrollmentValidatorTest.hasCapacityAtBoundary`, `cannotEnrollWhenCourseIsFull`   |
 
 Повні звіти: [docs/sprint4/bug-reports.md](docs/sprint4/bug-reports.md).
 
 ### Типові проблеми
 
-| Симптом | Що робити |
-|---|---|
-| `SessionNotCreatedException` / драйвер не завантажується | Перевірте інтернет і версію Chrome; очистіть `~/.cache/selenium`; оновіть `selenium.version` у `pom.xml` до останньої 4.x |
-| `Unknown lifecycle phase ".test.skip=…"` у PowerShell | Візьміть `-D…` параметр у подвійні лапки |
-| UI-тест не знаходить елемент | Запустіть з `"-Dui.headless=false"`, перевірте локатор у DevTools (`Ctrl+F` → «1 of 1») і виправте його в `ui/pages/*.java` |
-| `mvn -v` показує не JDK 17 | Встановіть JDK 17 (Temurin) і задайте `JAVA_HOME` на нього |
-| Лишилися процеси Chrome після збою | Тести викликають `driver.quit()` у `@AfterEach`; закрийте процеси вручну і повторіть запуск |
+| Симптом                                                  | Що робити                                                                                                                   |
+| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `SessionNotCreatedException` / драйвер не завантажується | Перевірте інтернет і версію Chrome; очистіть `~/.cache/selenium`; оновіть `selenium.version` у `pom.xml` до останньої 4.x   |
+| `Unknown lifecycle phase ".test.skip=…"` у PowerShell    | Візьміть `-D…` параметр у подвійні лапки                                                                                    |
+| UI-тест не знаходить елемент                             | Запустіть з `"-Dui.headless=false"`, перевірте локатор у DevTools (`Ctrl+F` → «1 of 1») і виправте його в `ui/pages/*.java` |
+| `mvn -v` показує не JDK 17                               | Встановіть JDK 17 (Temurin) і задайте `JAVA_HOME` на нього                                                                  |
+| Лишилися процеси Chrome після збою                       | Тести викликають `driver.quit()` у `@AfterEach`; закрийте процеси вручну і повторіть запуск                                 |
 
 ### Інші матеріали
 
 Документація спринта 4: [docs/sprint4/README.md](docs/sprint4/README.md) · Матриця покриття: [docs/sprint4/coverage-matrix.md](docs/sprint4/coverage-matrix.md) ·
 UI-сценарії: [docs/sprint4/ui-scenarios.md](docs/sprint4/ui-scenarios.md) · Досьє, розділ «Автоматизація»: [docs/sprint4/dossier-automation.md](docs/sprint4/dossier-automation.md).
-
