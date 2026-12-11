@@ -1,5 +1,7 @@
 package ua.kpi.tzyapz.eduportal;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -60,6 +62,10 @@ public class QuizScorer {
             points += questionScore(question, given.get(question.id()));
         }
         double percent = points / key.size() * 100.0;
-        return (double) Math.round(percent);
+        return round1(percent);
+    }
+
+    private static double round1(double value) {
+        return BigDecimal.valueOf(value).setScale(1, RoundingMode.HALF_UP).doubleValue();
     }
 }
