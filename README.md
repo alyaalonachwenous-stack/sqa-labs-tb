@@ -98,4 +98,5 @@ _(КТ — Керівник тестування; СМ — Скрам-майст
             ├── LoginTest.java
             ├── CourseCatalogTest.java
             └── pages/ (LoginPage, CourseSearchPage)   ← Page Object
+```
 ````
