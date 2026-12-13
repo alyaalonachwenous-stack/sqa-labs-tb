@@ -12,7 +12,7 @@
 
 | Bug ID | Назва | Severity | Priority | TC | Вимога | Status |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| [BUG-001](#bug-001) | Після успішного входу відкривається головна сторінка сайту, а не інформаційна панель (F-10) | Minor | P3 | TC-001, TC-004 | F-10 | Open |
+| [BUG-001](#bug-001) | Після успішного входу відкривається головна сторінка сайту, а не інформаційна панель (F-10) | Minor | P3 | TC-001, TC-004 | F-10 | Closed (not reproducible, v2 12.12.2026) |
 | [BUG-002](#bug-002) | Після невдалого входу фокус залишається в полі «Ім'я входу», а не в полі «Пароль» (GUI-20) | Minor | P3 | TC-003 | GUI-20 | Open |
 | [BUG-003](#bug-003) | Обліковий запис не блокується після 3 невдалих спроб входу поспіль (F-10, S-20) | Major | P3 | TC-005 | F-10, S-20 | Open |
 | [BUG-004](#bug-004) | Незарахований студент бачить вміст курсу замість сторінки «Параметри зарахування» (F-30, F-40) | Major | P3 | TC-012 | F-30, F-40 | Open |
@@ -655,3 +655,30 @@ demo https://sandbox.moodledemo.net (Moodle 5.3), 08.11.2026 ~00:39, `student`, 
 - [`BUG-018-1.jpg`](attachments/BUG-018-1.jpg) — звіт оцінок, підсумок 94.99
 
 **Reporter:** Матюшенко А.В. · **Date:** 11.11.2026 · **Reviewer:** Керничний С.С., 11.11.2026
+
+---
+
+## Повторна перевірка на v2 (спринт 5)
+
+За правилом 2 §3.3: дефекти demo, яких ніхто не заявляв виправленими, після повторної перевірки лишаються Open з коментарем. Перевірка — перевиконанням кейса за кроками відтворення; результати і знімки — `docs/sprint5/regression-log.xlsx`, `docs/sprint5/attachments/`. Затвердила Черноус А.Д. (КТ): 13.12.2026.
+
+| Дефект | Кейс | Результат кейса на v2 | Статус після перевірки | Коментар |
+|---|---|---|---|---|
+| BUG-001 | TC-001 | passed | **Closed (not reproducible)** | Не відтворюється на v2, 12.12.2026: після входу відкривається Dashboard (/my/). Знімок `../sprint5/attachments/v2-TC-001.png` |
+| BUG-002 | TC-003 | failed | Open | Підтверджено на v2, 12.12.2026. Знімок `../sprint5/attachments/v2-TC-003.png` |
+| BUG-003 | TC-005 | failed | Open | Підтверджено на v2, 12.12.2026. Знімок `../sprint5/attachments/v2-TC-005.png` |
+| BUG-004 | TC-012 | failed | Open | Підтверджено на v2, 13.12.2026. Знімок `../sprint5/attachments/v2-TC-012.png` |
+| BUG-005 | TC-015 | failed | Open | Підтверджено на v2, 12.12.2026. Знімок `../sprint5/attachments/v2-TC-015.png` |
+| BUG-006 | TC-014 | failed | Open | Підтверджено на v2, 12.12.2026. Знімок `../sprint5/attachments/v2-TC-014.png` |
+| BUG-007 | TC-006 | failed | Open | Підтверджено на v2, 12.12.2026. Знімок `../sprint5/attachments/v2-TC-006.png` |
+| BUG-008 | TC-033 | failed | Open | Підтверджено на v2, 12.12.2026. Знімок `../sprint5/attachments/v2-TC-033.png` |
+| BUG-009 | TC-019 | failed | Open | Підтверджено на v2, 13.12.2026. Знімок `../sprint5/attachments/v2-TC-019.png` |
+| BUG-010 | TC-019 | failed | Open | Підтверджено на v2, 13.12.2026. Знімок `../sprint5/attachments/v2-TC-019.png` |
+| BUG-011 | TC-026 | failed | Open | Підтверджено на v2, 13.12.2026. Знімок `../sprint5/attachments/v2-TC-026.png` |
+| BUG-012 | TC-020 | failed | Open | Підтверджено на v2, 13.12.2026. Знімок `../sprint5/attachments/v2-TC-020.png` |
+| BUG-013 | TC-030 | failed | Open | Підтверджено на v2, 13.12.2026. Знімок `../sprint5/attachments/v2-TC-030.png` |
+| BUG-014 | TC-035 | failed | Open | Підтверджено на v2, 13.12.2026. Знімок `../sprint5/attachments/v2-TC-035.png` |
+| BUG-015 | TC-015 | failed | Open | Підтверджено на v2, 12.12.2026. Знімок `../sprint5/attachments/v2-TC-015.png` |
+| BUG-016 | TC-015 | failed | Open | Підтверджено на v2, 12.12.2026. Знімок `../sprint5/attachments/v2-TC-015.png` |
+| BUG-017 | TC-021 | failed | Open | Підтверджено на v2, 13.12.2026. Знімок `../sprint5/attachments/v2-TC-021.png` |
+| BUG-018 | TC-027 | failed | Open | Підтверджено на v2, 13.12.2026. Знімок `../sprint5/attachments/v2-TC-027.png` |
