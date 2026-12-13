@@ -6,21 +6,9 @@ Actual result, Expected result, Environment, Attachments) з додаткови�
 Перед створенням звіту очікуване значення звірено з вимогою BL у SRS v1.1 і перераховано вручну (див. п. 4.9 методички);
 тест не «підганяли» під фактичний результат і не вимикали.
 
-<<<<<<< HEAD
 
-| ID        | Вимога                | Клас.метод                       | Severity / Priority | Падаючих запусків | Issue |
-| --------- | --------------------- | -------------------------------- | ------------------- | ----------------- | ----- |
-| BUG-M01   | BL-20                 | GradeCalculator.ectsLetter       | Major / Medium      | 1                 | #22   |
-| BUG-M02   | BL-30 (F-60)          | GradeCalculator.latePenalty      | Major / High        | 6                 | #23   |
-| BUG-M03   | BL-50                 | QuizScorer.questionScore         | Major / High        | 3                 | #24   |
-| BUG-M04   | BL-60 (F-80)          | QuizScorer.score                 | Major / Medium      | 6                 | #25   |
-| BUG-M05   | BL-70 (умова 2), F-40 | EnrollmentValidator.withinPeriod | Major / High        | 3                 | #26   |
-| BUG-M06   | BL-70 (умова 3), F-40 | EnrollmentValidator.hasCapacity  | Major / High        | 3                 | #27   |
-| **Разом** |                       |                                  |                     | **22**            |       |
-
-=======
 | ID | Вимога | Клас.метод | Severity / Priority | Падаючих запусків | Issue |
-| --------- | --------------------- | -------------------------------- | ------------------- | ----------------- | ----- |
+|---|---|---|---|---|---|
 | BUG-M01 | BL-20 | GradeCalculator.ectsLetter | Major / Medium | 1 | #22 |
 | BUG-M02 | BL-30 (F-60) | GradeCalculator.latePenalty | Major / High | 6 | #23 |
 | BUG-M03 | BL-50 | QuizScorer.questionScore | Major / High | 3 | #24 |
@@ -28,8 +16,6 @@ Actual result, Expected result, Environment, Attachments) з додаткови�
 | BUG-M05 | BL-70 (умова 2), F-40 | EnrollmentValidator.withinPeriod | Major / High | 3 | #26 |
 | BUG-M06 | BL-70 (умова 3), F-40 | EnrollmentValidator.hasCapacity | Major / High | 3 | #27 |
 | **Разом** | | | | **22** | |
-
-> > > > > > > b9f46d80686a6ec7000395cd10951159b8d5f862
 
 ---
 
@@ -47,19 +33,10 @@ Actual result, Expected result, Environment, Attachments) з додаткови�
 **Імовірна причина в коді:** У `GradeCalculator.ectsLetter` умова `if (total > 95)` замість `if (total >= 95)`.
 
 **Steps to reproduce:**
-<<<<<<< HEAD
-
 1. Створити `GradeCalculator calc = new GradeCalculator();`
 2. Викликати `calc.ectsLetter(95.0)`.
 3. Для порівняння викликати `calc.ectsLetter(95.01)` та `calc.ectsLetter(94.99)`.
-   Або запустити тест: `mvn test -Dtest=GradeCalculatorTest`.
-   =======
-
-4. Створити `GradeCalculator calc = new GradeCalculator();`
-5. Викликати `calc.ectsLetter(95.0)`.
-6. Для порівняння викликати `calc.ectsLetter(95.01)` та `calc.ectsLetter(94.99)`.
-   Або запустити тест: `mvn test -Dtest=GradeCalculatorTest`.
-   > > > > > > > b9f46d80686a6ec7000395cd10951159b8d5f862
+Або запустити тест: `mvn test -Dtest=GradeCalculatorTest`.
 
 **Actual result:** `ectsLetter(95.0)` повертає `"B"` (`ectsLetter(95.01)` — `"A"`, `ectsLetter(94.99)` — `"B"`).
 
@@ -69,11 +46,6 @@ Actual result, Expected result, Environment, Attachments) з додаткови�
 
 **Attachments:** `target/surefire-reports/ua.kpi.tzyapz.eduportal.GradeCalculatorTest.txt`.
 
-<<<<<<< HEAD
-
-=======
-
-> > > > > > > b9f46d80686a6ec7000395cd10951159b8d5f862
 
 ---
 
@@ -91,17 +63,9 @@ BL-30 і F-60: штраф становить −10 % **від балу** за к
 **Імовірна причина в коді:** У `GradeCalculator.latePenalty` застосовано `score * Math.pow(0.9, cappedDays)` замість `score * (1 - 0.1 * cappedDays)`.
 
 **Steps to reproduce:**
-<<<<<<< HEAD
-
 1. Створити `GradeCalculator calc = new GradeCalculator();`
 2. Викликати `calc.latePenalty(80, 2)`, `calc.latePenalty(80, 3)`, `calc.latePenalty(80, 5)`, `calc.latePenalty(80, 30)`.
-   Або запустити тест: `mvn test -Dtest=GradeCalculatorTest`.
-   =======
-
-3. Створити `GradeCalculator calc = new GradeCalculator();`
-4. Викликати `calc.latePenalty(80, 2)`, `calc.latePenalty(80, 3)`, `calc.latePenalty(80, 5)`, `calc.latePenalty(80, 30)`.
-   Або запустити тест: `mvn test -Dtest=GradeCalculatorTest`.
-   > > > > > > > b9f46d80686a6ec7000395cd10951159b8d5f862
+Або запустити тест: `mvn test -Dtest=GradeCalculatorTest`.
 
 **Actual result:** `latePenalty(80, 2)` = 64.8; `(80, 3)` = 58.32; `(80, 4)` = 52.49; `(80, 5)` = 47.24; `(80, 6)` = 47.24; `(80, 30)` = 47.24.
 
@@ -111,11 +75,6 @@ BL-30 і F-60: штраф становить −10 % **від балу** за к
 
 **Attachments:** `target/surefire-reports/ua.kpi.tzyapz.eduportal.GradeCalculatorTest.txt`.
 
-<<<<<<< HEAD
-
-=======
-
-> > > > > > > b9f46d80686a6ec7000395cd10951159b8d5f862
 
 ---
 
@@ -133,19 +92,10 @@ BL-50: бал за питання з кількома правильними = (
 **Імовірна причина в коді:** У `QuizScorer.questionScore` останній рядок `return correctShare - wrongShare;` без `Math.max(0.0, …)`.
 
 **Steps to reproduce:**
-<<<<<<< HEAD
-
 1. Створити питання `new QuizQuestion("q2", Set.of("a","b","c","d"), Set.of("a","b"))` (правильні — a, b).
 2. Викликати `new QuizScorer().questionScore(question, Set.of("c", "d"))`.
 3. Повторити для наборів `Set.of("c")` та `Set.of("a", "c", "d")`.
-   Або запустити тест: `mvn test -Dtest=QuizScorerTest`.
-   =======
-
-4. Створити питання `new QuizQuestion("q2", Set.of("a","b","c","d"), Set.of("a","b"))` (правильні — a, b).
-5. Викликати `new QuizScorer().questionScore(question, Set.of("c", "d"))`.
-6. Повторити для наборів `Set.of("c")` та `Set.of("a", "c", "d")`.
-   Або запустити тест: `mvn test -Dtest=QuizScorerTest`.
-   > > > > > > > b9f46d80686a6ec7000395cd10951159b8d5f862
+Або запустити тест: `mvn test -Dtest=QuizScorerTest`.
 
 **Actual result:** Обрано c, d → **−1.0**; обрано c → **−0.5**; обрано a, c, d → **−0.5**.
 
@@ -155,11 +105,6 @@ BL-50: бал за питання з кількома правильними = (
 
 **Attachments:** `target/surefire-reports/ua.kpi.tzyapz.eduportal.QuizScorerTest.txt`.
 
-<<<<<<< HEAD
-
-=======
-
-> > > > > > > b9f46d80686a6ec7000395cd10951159b8d5f862
 
 ---
 
@@ -177,19 +122,10 @@ BL-60: підсумок спроби у відсотках округлюєть�
 **Імовірна причина в коді:** У `QuizScorer.score` використано `(double) Math.round(percent)` замість округлення `BigDecimal` до 1 знака (HALF_UP).
 
 **Steps to reproduce:**
-<<<<<<< HEAD
-
 1. Створити ключ із 3 питань з однією правильною відповіддю (варіанти a/b, правильний — a).
 2. Передати відповіді, де правильно відповіли на 1 питання з 3, і викликати `new QuizScorer().score(answers, key)`.
 3. Повторити для 2 з 3, 1 з 8 (12,5 %) та 1 з 16 (6,25 %).
-   Або запустити тест: `mvn test -Dtest=QuizScorerTest`.
-   =======
-
-4. Створити ключ із 3 питань з однією правильною відповіддю (варіанти a/b, правильний — a).
-5. Передати відповіді, де правильно відповіли на 1 питання з 3, і викликати `new QuizScorer().score(answers, key)`.
-6. Повторити для 2 з 3, 1 з 8 (12,5 %) та 1 з 16 (6,25 %).
-   Або запустити тест: `mvn test -Dtest=QuizScorerTest`.
-   > > > > > > > b9f46d80686a6ec7000395cd10951159b8d5f862
+Або запустити тест: `mvn test -Dtest=QuizScorerTest`.
 
 **Actual result:** 1 з 3 → 33.0; 2 з 3 → 67.0; 1 з 6 → 17.0; 1 з 7 → 14.0; 1 з 8 → 13.0; 1 з 16 → 6.0.
 
@@ -199,11 +135,6 @@ BL-60: підсумок спроби у відсотках округлюєть�
 
 **Attachments:** `target/surefire-reports/ua.kpi.tzyapz.eduportal.QuizScorerTest.txt` .
 
-<<<<<<< HEAD
-
-=======
-
-> > > > > > > b9f46d80686a6ec7000395cd10951159b8d5f862
 
 ---
 
@@ -221,19 +152,10 @@ BL-70(2): `today` має бути у межах періоду зарахува�
 **Імовірна причина в коді:** У `EnrollmentValidator.withinPeriod` лише `!today.isBefore(course.enrolStart())`, немає `&& !today.isAfter(course.enrolEnd())`.
 
 **Steps to reproduce:**
-<<<<<<< HEAD
-
 1. Створити курс `new Course("tzyapz", "edu2026", LocalDate.of(2026,9,1), LocalDate.of(2026,9,30), 25, 10, null)`.
 2. Викликати `new EnrollmentValidator().withinPeriod(course, LocalDate.of(2026,10,1))`.
 3. Викликати `canEnroll(student, course, LocalDate.of(2026,10,1), "edu2026")` для студента без вимог до передумови.
-   Або запустити тест: `mvn test -Dtest=EnrollmentValidatorTest`.
-   =======
-
-4. Створити курс `new Course("tzyapz", "edu2026", LocalDate.of(2026,9,1), LocalDate.of(2026,9,30), 25, 10, null)`.
-5. Викликати `new EnrollmentValidator().withinPeriod(course, LocalDate.of(2026,10,1))`.
-6. Викликати `canEnroll(student, course, LocalDate.of(2026,10,1), "edu2026")` для студента без вимог до передумови.
-   Або запустити тест: `mvn test -Dtest=EnrollmentValidatorTest`.
-   > > > > > > > b9f46d80686a6ec7000395cd10951159b8d5f862
+Або запустити тест: `mvn test -Dtest=EnrollmentValidatorTest`.
 
 **Actual result:** `withinPeriod(course, 2026-10-01)` = `true`; `withinPeriod(course, 2027-01-01)` = `true`; `canEnroll(...)` = `true`.
 
@@ -243,11 +165,6 @@ BL-70(2): `today` має бути у межах періоду зарахува�
 
 **Attachments:** `target/surefire-reports/ua.kpi.tzyapz.eduportal.EnrollmentValidatorTest.txt` .
 
-<<<<<<< HEAD
-
-=======
-
-> > > > > > > b9f46d80686a6ec7000395cd10951159b8d5f862
 
 ---
 
@@ -265,11 +182,10 @@ BL-70(3): вільні місця є, якщо кількість зарахов
 **Імовірна причина в коді:** У `EnrollmentValidator.hasCapacity` оператор `<=` замість `<`.
 
 **Steps to reproduce:**
-
 1. Створити курс із `capacity = 25` і `enrolled = 25` (період і передумова не обмежують).
 2. Викликати `new EnrollmentValidator().hasCapacity(course)`.
 3. Викликати `canEnroll(student, course, LocalDate.of(2026,9,8), "edu2026")` для студента, що виконує решту умов.
-   Або запустити тест: `mvn test -Dtest=EnrollmentValidatorTest`.
+Або запустити тест: `mvn test -Dtest=EnrollmentValidatorTest`.
 
 **Actual result:** `hasCapacity(capacity 25, enrolled 25)` = `true`; `hasCapacity(capacity 0, enrolled 0)` = `true`; `canEnroll(...)` = `true`.
 
@@ -278,8 +194,4 @@ BL-70(3): вільні місця є, якщо кількість зарахов
 **Environment:** Модуль eduportal-module v1.0.0 (пакет ua.kpi.tzyapz.eduportal); JDK 17 (Temurin), Maven 3.9, JUnit 5.10.2 (Jupiter); ОС: Windows 10/11. Команда запуску: `mvn test -Dtest=EnrollmentValidatorTest` (у PowerShell: `mvn test "-Dtest=EnrollmentValidatorTest"`)
 
 **Attachments:** `target/surefire-reports/ua.kpi.tzyapz.eduportal.EnrollmentValidatorTest.txt` .
-<<<<<<< HEAD
 
-=======
-
-> > > > > > > b9f46d80686a6ec7000395cd10951159b8d5f862

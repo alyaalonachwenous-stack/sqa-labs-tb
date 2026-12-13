@@ -3,7 +3,7 @@
 **Продукт:** П6 «ЕдуПортал» (`eduportal`) · **Команда:** Т3-QA · **Склад:** 3 особи (норматив: 100 % кейсів С3 і 100 % автонабору С4)
 **Автор плану:** Черноус А.Д. (КТ + СМ) · **Погоджено:** Керничний С.С. (ІТ), Матюшенко А.В. (ТА)
 **Об'єкт v2:** модуль `ua.kpi.tzyapz.eduportal` `v2.0.0` (`pom.xml` 2.0.0) і demo Moodle Sandbox 5.3 (`https://sandbox.moodledemo.net`)
-**База порівняння v1:** модуль `v1.0.0` (протокол С4, гілка `alyonach`) і фінальний Run 2 С3 (`docs/sprint3/execution-log.xlsx`)
+**База порівняння v1:** модуль `v1.0.0` (протокол С4; код v1 зафіксовано в коміті `e6dbaac` — останній стан гілки `alyonach` до злиття з `main`) і фінальний Run 2 С3 (`docs/sprint3/execution-log.xlsx`)
 
 > План і критерії go/no-go фіксуються комітом **до** повторного прогону. Після коміту пороги не змінюються; рішення в розділі 9 звіту виводиться лише з них.
 
@@ -13,7 +13,7 @@
 |---|---|---|---|---|---|
 | Ручні системні кейси `TC-001`…`TC-035` | 35 (100 %) | `docs/sprint3/test-cases.xlsx` | Вручну на demo, дані `PREP-1`…`PREP-6`; знімок кожного кейса → `docs/sprint5/attachments/v2-TC-xxx.png` | Керничний С.С. (ІТ) | 12–13.12.2026 |
 | Юніт-тести JUnit 5 | 41 метод / 122 запуски (100 %) | `src/test/java/ua/kpi/tzyapz/eduportal/*Test.java` | `mvn clean test` на v1 і на v2 → копії `target/surefire-reports` у `surefire-v1/`, `surefire-v2/` | Керничний С.С. (ІТ) | 13.12.2026 |
-| UI-тести WebDriver `@Tag("ui")` | 5 (100 %) | `src/test/java/ua/kpi/tzyapz/eduportal/ui/` | `mvn test "-Dgroups=ui" "-DexcludedGroups=none"` → `surefire-v2/ui/` | Черноус А.Д. (КТ) | 13.12.2026 |
+| UI-тести WebDriver `@Tag("ui")` | 5 (100 %) | `src/test/java/ua/kpi/tzyapz/eduportal/ui/` | `mvn test "-Dgroups=ui" "-DexcludedGroups=none"` → `surefire-v2/ui/` | Керничний С.С. (ІТ) | 13.12.2026 |
 | Верифікація дефектів | 6 модуля (`#22`–`#27`) + 18 demo (`BUG-001`…`BUG-018`) | `docs/sprint4/bug-reports.md`, `docs/sprint3/bug-reports.md` | Статус змінюється лише за результатом прогону, з датою й виконавцем | Керничний С.С. (ІТ) | 12–13.12.2026 (demo); модуль — за звітами Surefire |
 
 Порядок: (1) коміт цього плану → (2) прогін автонабору на v1 і v2, коміт звітів Surefire → (3) ручний прогін зі знімками → (4) журнал `regression-log.xlsx` → (5) трекер → (6) матриця і звіт.
@@ -22,7 +22,7 @@
 
 ```bash
 # v1 (база): код модуля v1.0.0 + ті самі тести
-git worktree add ../eduportal-v1 origin/alyonach
+git worktree add --detach ../eduportal-v1 e6dbaac   # код модуля v1.0.0
 git -C ../eduportal-v1 checkout main -- src/test        # тести тотожні main
 cd ../eduportal-v1 && mvn clean test
 cp -r target/surefire-reports ../sqa-labs-tb/docs/sprint5/surefire-v1
