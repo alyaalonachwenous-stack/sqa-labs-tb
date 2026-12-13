@@ -30,12 +30,13 @@ _(КТ — Керівник тестування; СМ — Скрам-майст
 
 ## Вимоги до середовища
 
-| Компонент | Версія                     | Перевірка                                                                                           |
-| :-------- | :------------------------- | :-------------------------------------------------------------------------------------------------- |
-| JDK       | 17 (Temurin)               | `java -version`                                                                                     |
-| Maven     | 3.9.x                      | `mvn -v` (у виводі має бути Java version: 17)                                                       |
-| Chrome    | актуальний (для UI-тестів) | —                                                                                                   |
-| Інтернет  | потрібен                   | Завантаження залежностей Maven та драйвера через Selenium Manager (вручну драйвер ставити не треба) |
+| Мета                                           | Команда                                                                |
+| ---------------------------------------------- | ---------------------------------------------------------------------- |
+| Усі юніт-тести (UI за замовчуванням виключено) | `mvn clean test`                                                       |
+| Один тест-клас                                 | `mvn test "-Dtest=GradeCalculatorTest"`                                |
+| Лише UI-тести (Chrome + інтернет)              | `mvn test "-Dgroups=ui" "-DexcludedGroups=none"`                       |
+| UI-тести з видимим вікном браузера             | `mvn test "-Dgroups=ui" "-DexcludedGroups=none" "-Dui.headless=false"` |
+| Усі тести разом (юніт + UI)                    | `mvn test "-DexcludedGroups=none"`                                     |
 
 ---
 
@@ -51,6 +52,16 @@ _(КТ — Керівник тестування; СМ — Скрам-майст
 | UI-тести з видимим вікном браузера             | `mvn test "-Dgroups=ui" "-DexcludedGroups=none" "-Dui.headless=false"` |
 | Усі тести разом (юніт + UI)                    | `mvn test "-DexcludedGroups=none"`                                     |
 
+**Актуальний результат на модулі `v2.0.0` (Спринт 5):**
+
+- Юніт-набір (`mvn clean test`): `Tests run: 122, Failures: 0, Errors: 0, Skipped: 0` → **`BUILD SUCCESS`** (усі 6 дефектів `BUG-M01`…`BUG-M06` виправлено, регресій немає)[cite: 121, 123].
+- UI-набір (`@Tag("ui")`): `Tests run: 5, Failures: 0, Errors: 0, Skipped: 0` → **`BUILD SUCCESS`**.
+
+---
+
+## Структура репозиторію
+
+````text
 **Актуальний результат на модулі `v2.0.0` (Спринт 5):**
 
 - Юніт-набір (`mvn clean test`): `Tests run: 122, Failures: 0, Errors: 0, Skipped: 0` → **`BUILD SUCCESS`** (усі 6 дефектів `BUG-M01`…`BUG-M06` виправлено, регресій немає)[cite: 121, 123].
@@ -87,4 +98,4 @@ _(КТ — Керівник тестування; СМ — Скрам-майст
             ├── LoginTest.java
             ├── CourseCatalogTest.java
             └── pages/ (LoginPage, CourseSearchPage)   ← Page Object
-```
+````
