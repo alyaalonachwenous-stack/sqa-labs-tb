@@ -54,7 +54,7 @@ public class GradeCalculator {
         if (total < 0 || total > 100) {
             throw new IllegalArgumentException("Підсумок поза межами 0..100: " + total);
         }
-        if (total > 95) {
+        if (total >= 95) {
             return "A";
         }
         if (total >= 85) {

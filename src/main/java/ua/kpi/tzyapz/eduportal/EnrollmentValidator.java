@@ -33,14 +33,14 @@ public class EnrollmentValidator {
      * Дата у межах періоду зарахування курсу включно з датами початку й кінця.
      */
     public boolean withinPeriod(Course course, LocalDate today) {
-        return !today.isBefore(course.enrolStart());
+        return !today.isBefore(course.enrolStart()) && !today.isAfter(course.enrolEnd());
     }
 
     /**
      * На курсі є вільні місця: кількість зарахованих менша за місткість.
      */
     public boolean hasCapacity(Course course) {
-        return course.enrolled() <= course.capacity();
+        return course.enrolled() < course.capacity();
     }
 
     /**
@@ -52,7 +52,7 @@ public class EnrollmentValidator {
             return true;
         }
         Double grade = student.completedCourses().get(course.prerequisiteId());
-        return grade != null && grade >= PREREQUISITE_PASS;
+        return grade != null && grade > PREREQUISITE_PASS;
     }
 
     /**
