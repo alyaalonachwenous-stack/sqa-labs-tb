@@ -61,6 +61,16 @@ _(КТ — Керівник тестування; СМ — Скрам-майст
 
 ## Структура репозиторію
 
+````text
+**Актуальний результат на модулі `v2.0.0` (Спринт 5):**
+
+- Юніт-набір (`mvn clean test`): `Tests run: 122, Failures: 0, Errors: 0, Skipped: 0` → **`BUILD SUCCESS`** (усі 6 дефектів `BUG-M01`…`BUG-M06` виправлено, регресій немає)[cite: 121, 123].
+- UI-набір (`@Tag("ui")`): `Tests run: 5, Failures: 0, Errors: 0, Skipped: 0` → **`BUILD SUCCESS`**.
+
+---
+
+## Структура репозиторію
+
 ```text
 .
 ├── README.md                                    ← цей файл (огляд Досьє якості v1–v5 та v2.0.0)
@@ -89,3 +99,4 @@ _(КТ — Керівник тестування; СМ — Скрам-майст
             ├── CourseCatalogTest.java
             └── pages/ (LoginPage, CourseSearchPage)   ← Page Object
 ```
+````

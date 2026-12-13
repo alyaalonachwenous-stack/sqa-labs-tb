@@ -1,0 +1,40 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< ua.kpi.tzyapz:eduportal-module >-------------------
+[INFO] Building ╥╟▀╧╟ ╖ ьюфєы№ с│чэхё-ыюу│ъш л┼фє╧юЁЄры╗ v2 (цєЁэры юЎ│эюъ, ЄхёЄш, чрЁрїєтрээ ) 2.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ eduportal-module ---
+[INFO] skip non existing resourceDirectory C:\lab\sqa-labs-tb\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ eduportal-module ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ eduportal-module ---
+[INFO] skip non existing resourceDirectory C:\lab\sqa-labs-tb\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ eduportal-module ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ eduportal-module ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running ua.kpi.tzyapz.eduportal.ui.CourseCatalogTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.852 s -- in ua.kpi.tzyapz.eduportal.ui.CourseCatalogTest
+[INFO] Running ua.kpi.tzyapz.eduportal.ui.LoginTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.192 s -- in ua.kpi.tzyapz.eduportal.ui.LoginTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  17.745 s
+[INFO] Finished at: 2026-12-13T00:49:20+02:00
+[INFO] ------------------------------------------------------------------------
