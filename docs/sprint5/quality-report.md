@@ -143,7 +143,7 @@ _(Примітка: під час автоматизації у спринті 4
 
 - **18 дефектів вебзастосунку Moodle Sandbox (`BUG-001`…`BUG-018`)** — розбіжності між конфігурацією Moodle 5.3 і SRS v1.1 (реєстр: [`docs/sprint3/bug-reports.md`](../sprint3/bug-reports.md)).
 - **6 дефектів модуля `v1.0.0` (`BUG-M01`…`BUG-M06`, Issues `#22`–`#27`)** (реєстр: [`docs/sprint4/bug-reports.md`](../sprint4/bug-reports.md)).
-- **1 регресійний дефект модуля `v2.0.0` (`BUG-M07`, Issue `#40`)** — [`defects-regression.md`](defects-regression.md).
+- **1 регресійний дефект модуля `v2.0.0` (`BUG-M07`, Issue `#43`)** — [`defects-regression.md`](defects-regression.md).
 
 **Таблиця 4. Розподіл дефектів за серйозністю (Severity), пріоритетом (Priority) і статусом після регресії v2**
 
@@ -168,7 +168,7 @@ Blocker і Critical — 0.
 
 **Показові звіти про дефекти:**
 
-1. **`BUG-M07` (Issue `#40`, новий, регресія v2, Major / High, `BL-70`):** у v2 умову передумови змінено з `grade >= 60` на `grade > 60`, тож студент із підсумком рівно 60 не може записатися на курс. Тести `prerequisiteMetAtPassThreshold[60.0]` і `canEnrollWhenEveryConditionHoldsAtItsBoundary` на v1 — passed, на v2 — failed.
+1. **`BUG-M07` (Issue `#43`, новий, регресія v2, Major / High, `BL-70`):** у v2 умову передумови змінено з `grade >= 60` на `grade > 60`, тож студент із підсумком рівно 60 не може записатися на курс. Тести `prerequisiteMetAtPassThreshold[60.0]` і `canEnrollWhenEveryConditionHoldsAtItsBoundary` на v1 — passed, на v2 — failed.
 2. **`BUG-M02` (Issue `#23`, Major / High, `BL-30`):** штраф обчислюється як `score · 0,9^днів` замість `score · (1 − 0,1·днів)`; для 80 балів і 5 днів — 47,24 замість 40,00. **На v2 не виправлено:** `latePenaltyByDays` падає на тих самих 6 із 8 запусків → **Reopened**.
 3. **`BUG-011` (Major / P3, `F-100`):** у журналі оцінок студента для підсумку 95,00 не показується літера ECTS «A». **Open** (підтверджено на v2).
 
@@ -222,7 +222,7 @@ Blocker і Critical — 0.
 | `EnrollmentValidatorTest.prerequisiteMetAtPassThreshold[60.0]` | passed | **failed** | **регресія → BUG-M07** |
 | `EnrollmentValidatorTest.canEnrollWhenEveryConditionHoldsAtItsBoundary` | passed | **failed** | **регресія → BUG-M07** |
 
-**Регресійний дефект:** BUG-M07 (Issue #40) — [`defects-regression.md`](defects-regression.md). **Дефекти demo:** 17 відтворюються й лишаються Open з коментарем «підтверджено на v2, дата» (§3.3, правило 2); **BUG-001 не відтворюється** — після входу тепер відкривається Dashboard (TC-001: failed → passed), тому закрито з причиною «not reproducible» (постачальник оновив demo). Реєстр: [`docs/sprint3/bug-reports.md`](../sprint3/bug-reports.md), розділ «Повторна перевірка на v2».
+**Регресійний дефект:** BUG-M07 (Issue #43) — [`defects-regression.md`](defects-regression.md). **Дефекти demo:** 17 відтворюються й лишаються Open з коментарем «підтверджено на v2, дата» (§3.3, правило 2); **BUG-001 не відтворюється** — після входу тепер відкривається Dashboard (TC-001: failed → passed), тому закрито з причиною «not reproducible» (постачальник оновив demo). Реєстр: [`docs/sprint3/bug-reports.md`](../sprint3/bug-reports.md), розділ «Повторна перевірка на v2».
 
 **Як виконано ручний прогін:** 12–13.12.2026, demo Moodle 5.3, підготовка даних PREP-1…PREP-6 у тій самій годині, що й кейси. TC-018, TC-019, TC-032, TC-035 виконав Керничний С.С. Для кожного кейса в журналі — дата, час і виконавець; знімки — [`attachments/`](attachments/).
 
@@ -282,7 +282,7 @@ Blocker і Critical — 0.
 | :-- | :-- | :-- | :-- |
 | 1 | Повернути `>=` у `EnrollmentValidator.prerequisiteMet` (BUG-M07) | розробник модуля | 20.12.2026 |
 | 2 | Виправити `latePenalty` на лінійний штраф (BUG-M02, #23) і обмежити бал нулем у `questionScore` (BUG-M03, #24) | розробник модуля | 20.12.2026 |
-| 3 | Повторний прогін автонабору (122 запуски) на v2.1, закриття #23, #24 і #40 (BUG-M07) лише за звітом Surefire | Керничний С.С. (ІТ) | 22.12.2026 |
+| 3 | Повторний прогін автонабору (122 запуски) на v2.1, закриття #23, #24 і #43 (BUG-M07) лише за звітом Surefire | Керничний С.С. (ІТ) | 22.12.2026 |
 | 4 | Налаштувати demo/власний стенд для 6 Major-дефектів demo (BUG-003, 004, 011, 012, 017, 018) | замовник / адміністратор LMS | наступний реліз |
 
 **Дата повторної перевірки:** 22.12.2026 (після отримання v2.1). Рішення переглядається за тими самими критеріями K1–K8.
